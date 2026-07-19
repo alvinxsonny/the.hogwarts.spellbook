@@ -212,9 +212,26 @@ document.addEventListener('DOMContentLoaded', () => {
       row.setAttribute('data-name', spell.name);
       row.setAttribute('data-type', spell.type);
 
+      // Find category color variable
+      let colorVar = "var(--color-others)";
+      const typeLower = (spell.type || "").toLowerCase();
+      if (typeLower === "charm") colorVar = "var(--color-charm)";
+      else if (typeLower === "curse") colorVar = "var(--color-curse)";
+      else if (typeLower === "counter-spell") colorVar = "var(--color-defensive)";
+      else if (typeLower === "jinx") colorVar = "var(--color-jinx)";
+      else if (typeLower === "healing spell") colorVar = "var(--color-healing)";
+      else if (typeLower === "transfiguration") colorVar = "var(--color-transfiguration)";
+
       // Use photo_location from data if available, otherwise show placeholder
       const photoSrc = spell.photo_location || '';
       
+      const comingSoonPlaceholder = `
+        <div class="spell-photo-placeholder coming-soon" style="color: ${colorVar}; border: 1.5px dashed ${colorVar};">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Preview<br>Coming Soon</span>
+        </div>
+      `;
+
       row.innerHTML = `
         <!-- Left: Photo Frame Placeholder -->
         <div class="spell-photo-frame">
@@ -225,12 +242,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 class="spell-photo" 
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               >
-              <div class="spell-photo-placeholder" style="display:none">
-                <i class="fa-solid fa-wand-sparkles"></i>
+              <div class="spell-photo-placeholder coming-soon" style="display:none; color: ${colorVar}; border: 1.5px dashed ${colorVar};">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Preview<br>Coming Soon</span>
               </div>`
-            : `<div class="spell-photo-placeholder">
-                <i class="fa-solid fa-wand-sparkles"></i>
-              </div>`
+            : comingSoonPlaceholder
           }
         </div>
         

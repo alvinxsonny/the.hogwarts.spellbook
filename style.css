@@ -671,6 +671,47 @@ body {
   background: radial-gradient(circle, rgba(228, 190, 114, 0.04) 0%, transparent 80%);
 }
 
+/* Preview Coming Soon Placeholder Styles */
+.spell-photo-placeholder.coming-soon {
+  flex-direction: column;
+  padding: 8px 6px;
+  box-sizing: border-box;
+  text-align: center;
+  background: rgba(4, 11, 16, 0.85);
+  border-radius: 4px;
+}
+
+.spell-photo-placeholder.coming-soon i {
+  font-size: 0.9rem; /* Smaller wand icon size */
+  margin-bottom: 4px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: wandGlint 2.5s infinite ease-in-out;
+}
+
+@keyframes wandGlint {
+  0%, 100% {
+    text-shadow: 0 0 0px transparent;
+    opacity: 0.8;
+  }
+  50% {
+    text-shadow: 0 0 8px currentColor;
+    opacity: 1;
+  }
+}
+
+.spell-row-card:hover .spell-photo-placeholder.coming-soon i {
+  transform: rotate(15deg) scale(1.15);
+}
+
+.spell-photo-placeholder.coming-soon span {
+  font-size: 0.44rem; /* Even smaller font size */
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.35;
+  font-family: var(--font-sans);
+}
+
 /* Removed photo hover frame override */
 
 /* Identity section */
