@@ -11,6 +11,10 @@ A clean, responsive single-page web application designed to explore the magical 
 - **Responsive Layout**: Native compatibility spanning across ultra-wide desktop viewports down to narrow mobile screen width boundaries.
 - **Zero Dependencies**: Pure vanilla code running entirely on client-side browser technology.
 
+## Screenshots
+
+<img src="assets/SCRN_1.png" width="49%" /> <img src="assets/SCRN_2.png" width="49%" />
+
 ## Tech Stack
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Marcellus](https://img.shields.io/badge/Font-Marcellus-C5A880?style=flat-square) ![Sora](https://img.shields.io/badge/Font-Sora-3A86C8?style=flat-square)
@@ -23,7 +27,9 @@ the.hogwarts.spellbook/
 │   ├── cursor.png
 │   ├── flaticon.png
 │   ├── hedwigs_theme.mp3
-│   └── hero.jpg
+│   ├── hero.jpg
+│   ├── SCRN_1.png
+│   └── SCRN_2.png
 ├── index.html
 ├── style.css
 ├── app.js
