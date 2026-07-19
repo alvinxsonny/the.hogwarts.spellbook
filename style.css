@@ -776,20 +776,20 @@ body {
   position: fixed;
   bottom: 30px;
   right: 30px;
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: rgba(4, 12, 17, 0.95);
-  border: 1.5px solid var(--text-gold);
+  background: rgba(4, 12, 17, 0.9);
+  border: 1px solid var(--text-gold);
   color: var(--text-gold);
-  font-size: 1rem;
+  font-size: 0.85rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   visibility: hidden;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   z-index: 1000;
 }
@@ -800,7 +800,7 @@ body {
 }
 
 .scroll-to-top-btn:hover {
-  transform: translateY(-5px);
+  transform: translateY(-3px);
   background: var(--text-gold);
   color: var(--sidebar-bg);
   box-shadow: var(--gold-glow-intense);
@@ -821,34 +821,44 @@ body {
 }
 
 .footer-blur-fade {
-  width: calc(100% - var(--sidebar-width));
-  margin-left: var(--sidebar-width);
-  box-sizing: border-box;
-  height: 60px;
-  background: linear-gradient(180deg, rgba(6, 17, 23, 0) 0%, #040c11 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  pointer-events: none;
-  z-index: 5;
-  border-top: 1px solid rgba(228, 190, 114, 0.15);
+  display: none;
 }
 
 .spellbook-footer-minimal {
-  padding: 20px 20px 40px 20px;
   background-color: var(--sidebar-bg); 
   text-align: center;
-  color: var(--text-muted);
   margin-left: var(--sidebar-width);
   width: calc(100% - var(--sidebar-width));
   box-sizing: border-box;
+  overflow: visible; /* Ensure popout box is visible */
+  border-top: 1px solid rgba(228, 190, 114, 0.15); /* Add subtle top border directly to footer */
+}
+
+.footer-click-wrapper {
+  display: block;
+  padding: 22px 20px; /* Slightly more height padding for a balanced look */
+  text-decoration: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease;
+}
+
+.footer-click-wrapper:hover {
+  background-color: rgba(228, 190, 114, 0.02);
 }
 
 .spellbook-footer-minimal .attribution-text {
   font-family: var(--font-serif);
-  font-size: 0.72rem;
+  font-size: 0.95rem; /* Increased font size */
   font-weight: 700;
   letter-spacing: 2px;
   color: var(--text-muted);
+  margin: 0;
+}
+
+.creator-wrapper {
+  position: relative;
+  display: inline-block;
 }
 
 .spellbook-footer-minimal .gold-creator {
@@ -863,14 +873,59 @@ body {
   text-shadow: var(--gold-glow);
 }
 
+/* Popout Container from ANLIN displaying ALVIN & ANANYA */
+.popout-box {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%) translateX(-10px) scale(0.9);
+  background: rgba(4, 12, 17, 0.95);
+  border: 1px solid var(--text-gold);
+  color: var(--text-gold);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-family: var(--font-serif);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), var(--gold-glow);
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Tooltip arrow pointing left to ANLIN */
+.popout-box::after {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent var(--text-gold) transparent transparent;
+}
+
+/* Hover effect to show the popout (sliding from left to right) */
+.spellbook-footer-minimal:hover .popout-box {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(15px) scale(1);
+}
+
 /* RESPONSIVE LAYOUTS */
 @media (max-width: 1200px) {
   .hero-section {
     padding: 40px;
     min-height: 440px;
   }
-  .categories-section, .spells-section, .spellbook-footer-minimal {
+  .categories-section, .spells-section {
     padding: 60px 40px;
+  }
+  .footer-click-wrapper {
+    padding: 22px 40px;
   }
 }
 
@@ -922,10 +977,15 @@ body {
     gap: 12px;
   }
   
-  .categories-section, .spells-section, .spellbook-footer-minimal {
+  .categories-section, .spells-section {
     padding: 50px 25px;
+  }
+  .spellbook-footer-minimal {
     margin-left: 0;
     width: 100%;
+  }
+  .footer-click-wrapper {
+    padding: 22px 25px;
   }
   
   .footer-blur-fade {
@@ -1005,50 +1065,71 @@ body {
 .music-control-container {
   position: fixed;
   top: 20px;
-  right: 20px; /* Top right corner */
+  right: 20px; /* Top right corner close-fit */
   z-index: 1000;
-  opacity: 0.45; /* Faded in the hero section */
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 0.6; /* Cleaner default visibility */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .music-control-container.scrolled {
-  opacity: 1; /* Brighter when scrolled out of the hero section */
+  opacity: 0.95;
 }
 
 .music-control-container:hover {
-  opacity: 1 !important; /* Brighter on hover even when in hero section */
+  opacity: 1 !important;
+  transform: scale(1.03);
 }
 
 .music-toggle-btn {
-  width: 30px; /* Slightly smaller size */
-  height: 30px;
+  width: 26px; /* Even smaller size, extremely sleek */
+  height: 26px;
   border-radius: 50%;
-  background: rgba(4, 12, 17, 0.65);
-  border: 1px solid rgba(228, 190, 114, 0.25);
+  background: rgba(4, 12, 17, 0.45);
+  border: 1px solid rgba(228, 190, 114, 0.18);
   color: var(--text-gold);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.8rem; /* Slightly smaller icon font size */
+  font-size: 0.7rem; /* Clean and readable smaller icon size */
   backdrop-filter: blur(8px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-  transition: all 0.3s ease;
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: visible;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .music-toggle-btn:hover {
-  border-color: var(--text-gold-light);
-  box-shadow: var(--gold-glow);
-  transform: scale(1.08);
-}
-
-.music-toggle-btn.playing {
   border-color: var(--text-gold);
-  animation: musicGlow 2s infinite ease-in-out;
+  color: var(--text-gold-light);
+  background: rgba(228, 190, 114, 0.06);
+  box-shadow: 0 0 15px rgba(228, 190, 114, 0.25);
 }
 
-@keyframes musicGlow {
-  0%, 100% { box-shadow: 0 0 5px rgba(228, 190, 114, 0.2); }
-  50% { box-shadow: 0 0 15px rgba(228, 190, 114, 0.5); }
+.music-toggle-btn.playing::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--text-gold);
+  opacity: 0;
+  animation: musicRipple 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+@keyframes musicRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
 }
 
 /* --- Magical Transition Overlay for Top Spells --- */
