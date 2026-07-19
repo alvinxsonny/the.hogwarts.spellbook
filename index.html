@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Hogwarts Spellbook</title>
+
+    <!-- SEO Meta Tags -->
+    <meta
+      name="description"
+      content="Explore the complete list of 228 spells from the Harry Potter universe. Search, sort, filter, and discover when they first appeared in books and films."
+    />
+    <meta property="og:title" content="The Hogwarts Spellbook" />
+    <meta
+      property="og:description"
+      content="Explore the complete list of 228 spells from the Harry Potter universe. Search, sort, filter, and discover when they first appeared."
+    />
+    <meta property="og:image" content="assets/hero.jpg" />
+    <meta property="og:type" content="website" />
+
+    <link rel="shortcut icon" href="assets/flaticon.png" type="image/png" />
+
+    <!-- Google Fonts: Marcellus for headings, Sora for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Sora:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Left Sidebar A-Z Navigation (Shaded Black) -->
+    <aside
+      class="sidebar-nav hidden-state"
+      aria-label="Alphabetical Navigation"
+    >
+      <div class="sidebar-brand" id="sidebar-logo">
+        <svg
+          class="deathly-hallows-icon"
+          viewBox="0 0 100 100"
+          width="24"
+          height="24"
+        >
+          <polygon
+            points="50,15 15,80 85,80"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="6"
+          />
+          <circle
+            cx="50"
+            cy="58"
+            r="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="6"
+          />
+          <line
+            x1="50"
+            y1="15"
+            x2="50"
+            y2="80"
+            stroke="currentColor"
+            stroke-width="6"
+          />
+        </svg>
+      </div>
+
+      <button
+        class="sidebar-circle-btn active"
+        id="sidebar-all-btn"
+        data-letter="all"
+        title="Show All Spells"
+      >
+        All
+      </button>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-letters" id="sidebar-letters">
+        <!-- Letters A-Z dynamically populated -->
+      </div>
+    </aside>
+
+    <!-- Main Website Content Container -->
+    <div class="main-content">
+      <!-- Music Control -->
+      <div class="music-control-container">
+        <button id="music-toggle-btn" class="music-toggle-btn" title="Toggle Magical Music">
+          <i class="fa-solid fa-volume-xmark" id="music-icon"></i>
+        </button>
+      </div>
+
+      <!-- Magic Spells Overlay -->
+      <div id="magic-spells-overlay" class="magic-spells-overlay">
+        <h2 class="magic-overlay-text">Top Spells</h2>
+      </div>
+
+      <!-- Hero / Header Section (Creme Background to match hero.jpeg) -->
+      <section class="hero-section">
+        <div class="hero-left-content">
+          <h1 class="hero-main-title">The Hogwarts Spellbook</h1>
+          <h2 class="hero-title-prefix">Every Spell.</h2>
+          <h2 class="hero-title-suffix">Every Incantation.</h2>
+          <p class="hero-description">
+            Explore all 228 spells from the Harry Potter universe. Search,
+            discover and master the magic.
+          </p>
+
+          <!-- Quick Statistics -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number" id="stat-spells-count">228</div>
+              <div class="stat-label">Spells</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="stat-categories-count">7</div>
+              <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">8</div>
+              <div class="stat-label">Movies</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">7</div>
+              <div class="stat-label">Books</div>
+            </div>
+          </div>
+        </div>
+        <!-- Blur Fade Joint at bottom of hero -->
+        <div class="hero-blur-fade"></div>
+      </section>
+
+      <!-- Featured Categories Section (Shaded Black Background) -->
+      <section class="categories-section" id="categories-section">
+        <div class="section-title-wrapper">
+          <div class="title-wing-left"></div>
+          <h3 class="section-title">Featured Categories</h3>
+          <div class="title-wing-right"></div>
+        </div>
+
+        <div class="categories-grid" id="categories-grid">
+          <!-- Card 1: Charms -->
+          <div class="category-card" data-type="Charm">
+            <div class="cat-icon-wrapper color-charm">
+              <i class="fa-solid fa-feather"></i>
+            </div>
+            <h4 class="cat-title">Charms</h4>
+            <p class="cat-count">
+              <span class="cat-count-num" data-type="Charm">62</span> spells
+            </p>
+          </div>
+
+          <!-- Card 2: Curses -->
+          <div class="category-card" data-type="Curse">
+            <div class="cat-icon-wrapper color-curse">
+              <i class="fa-solid fa-skull"></i>
+            </div>
+            <h4 class="cat-title">Curses</h4>
+            <p class="cat-count">
+              <span class="cat-count-num" data-type="Curse">26</span> spells
+            </p>
+          </div>
+
+          <!-- Card 3: Defensive -->
+          <div class="category-card" data-type="Counter-Spell">
+            <div class="cat-icon-wrapper color-defensive">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h4 class="cat-title">Defensive</h4>
+            <p class="cat-count">
+              <span class="cat-count-num" data-type="Counter-Spell">29</span>
+              spells
+            </p>
+          </div>
+
+          <!-- Card 4: Jinxes -->
+          <div class="category-card" data-type="Jinx">
+            <div class="cat-icon-wrapper color-jinx">
+              <i class="fa-solid fa-bolt-lightning"></i>
+            </div>
+            <h4 class="cat-title">Jinxes</h4>
+            <p class="cat-count">
+              <span class="cat-count-num" data-type="Jinx">21</span> spells
+            </p>
+          </div>
+
+          <!-- Card 5: Healing -->
+          <div class="category-card" data-type="Healing spell">
+            <div class="cat-icon-wrapper color-healing">
+              <i class="fa-solid fa-droplet"></i>
+            </div>
+            <h4 class="cat-title">Healing</h4>
+            <p class="cat-count">
+              <span class="cat-count-num" data-type="Healing spell">23</span>
+              spells
+            </p>
+          </div>
+
+          <!-- Card 6: Transfiguration -->
+          <div class="category-card" data-type="Transfiguration">
+            <div class="cat-icon-wrapper color-transfiguration">
+              <svg
+                viewBox="0 0 24 24"
+                width="28"
+                height="28"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 2s-.5.5-1 1.5c-.3.6-.6 1.3-1 2-1.3 2.6-3 5.4-4.8 7.3-1.6 1.7-3.1 3-3.2 3.2-.2.2-.2.5 0 .7.2.2.5.2.7 0 .1-.1 1.4-1.6 3.1-3.2 1.8-1.8 4.6-3.5 7.2-4.8.7-.3 1.4-.6 2-1 1-1 1.5-1.5 1.5-1.5s-.5.5-1.5 1.5c-.6.4-1.3.7-2 1-2.6 1.3-5.4 3-7.2 4.8-1.7 1.6-3.2 3.1-3.2 3.2-.2.2-.2.5 0 .7.2.2.5.2.7 0 .2-.1 1.5-1.6 3.2-3.2 1.9-1.9 3.5-4.7 4.8-7.3.4-.7.7-1.4 1-2 .5-1 1-1.5 1-1.5zm.3 6c.4-.3.9-.6 1.4-.9.2-.1.4-.2.6-.3.2-.1.4-.1.5-.2.2-.1.2-.2.2-.4s0-.2-.1-.2c-.1-.1-.3 0-.5.1-.2 0-.4.1-.6.2-.2.1-.4.2-.6.3-.5.3-1 .6-1.4.9-.1 0-.2.2-.1.3.1.2.2.3.3.3zM8.3 11c-.3.2-.6.5-.9.9v.2c0 .2.1.2.2.2.1.1.2.1.2 0 .1-.1.2-.2.3-.3.3-.4.6-.7.9-.9.1-.1.1-.3 0-.4s-.3-.1-.4.1z"
+                />
+                <path
+                  d="M12 2.2C10.1 5.3 7 7.5 5 9.8c-2 2.3-4.5 4.5-4.5 7.2C.5 20.3 3.2 23 6.5 23c2.6 0 4.2-1.5 5.5-3.2 1.3 1.7 2.9 3.2 5.5 3.2 3.3 0 6-2.7 6-6 0-2.7-2.5-4.9-4.5-7.2-2-2.3-5.1-4.5-7-7.6zm0 3c1.4 2.3 4 4.1 5.7 6 1.7 1.9 3.8 3.6 3.8 5.8 0 2.2-1.8 4-4 4-2 0-3.3-1.6-4.5-3.2-.3-.4-.9-.4-1.2 0C10.6 19.4 9.3 21 7.3 21c-2.2 0-4-1.8-4-4 0-2.2 2.1-3.9 3.8-5.8 1.7-1.9 4.3-3.7 5.7-6z"
+                />
+              </svg>
+            </div>
+            <h4 class="cat-title">Transfiguration</h4>
+            <p class="cat-count">
+              <span class="cat-count-num" data-type="Transfiguration">24</span>
+              spells
+            </p>
+          </div>
+
+          <!-- Card 7: Others -->
+          <div class="category-card" data-type="Others">
+            <div class="cat-icon-wrapper color-others">
+              <i class="fa-solid fa-wand-magic"></i>
+            </div>
+            <h4 class="cat-title">Others</h4>
+            <p class="cat-count">
+              <span class="cat-count-num" data-type="Others">43</span> spells
+            </p>
+          </div>
+
+          <!-- Card 0: View All -->
+          <div class="category-card active" data-type="all">
+            <div class="cat-icon-wrapper color-all">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h4 class="cat-title">View All</h4>
+            <p class="cat-count">
+              <span class="cat-count-num" id="stat-spells-count-badge"
+                >228</span
+              >
+              spells
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- All Spells List Section (Shaded Black Background) -->
+      <section class="spells-section" id="spells-section">
+        <div class="section-title-wrapper">
+          <div class="title-wing-left"></div>
+          <h3 class="section-title">All Spells</h3>
+          <div class="title-wing-right"></div>
+        </div>
+
+        <!-- Sort & Search Panel -->
+        <div class="spells-sort-row">
+          <div class="active-filters-info" id="active-filters-info">
+            Showing <span id="filtered-count">228</span> spells
+          </div>
+
+          <div class="sort-controls">
+            <!-- Search box relocated here next to sorting -->
+            <div class="search-box-row">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Search spells..."
+                autocomplete="off"
+              />
+              <button
+                id="clear-search-btn"
+                class="clear-btn"
+                title="Clear Search"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <label for="sort-select" class="sort-label">SORT BY:</label>
+            <div class="sort-select-wrapper">
+              <select id="sort-select" class="sort-select">
+                <option value="asc">A - Z</option>
+                <option value="desc">Z - A</option>
+                <option value="type">Spell Type</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spells Vertical List (Rows) -->
+        <div class="spells-list-rows" id="spells-list-rows">
+          <!-- Spells row items dynamically injected -->
+        </div>
+
+
+      </section>
+
+      <!-- Floating Scroll to Top -->
+      <button
+        id="scroll-to-top"
+        class="scroll-to-top-btn"
+        title="Scroll to Top"
+      >
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+
+      <!-- Footer Joint Blur Fade -->
+      <div class="footer-blur-fade"></div>
+
+      <!-- Minimal Centered Footer -->
+      <footer class="spellbook-footer-minimal" id="footer-section">
+        <p class="attribution-text">
+          MADE BY
+          <a
+            href="https://www.alvinsonny.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gold-creator"
+            >ALVIN</a
+          >
+        </p>
+      </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="spells-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
