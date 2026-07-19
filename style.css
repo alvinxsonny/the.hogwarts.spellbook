@@ -986,7 +986,7 @@ body {
 
 @media (max-width: 768px) {
   .sidebar-nav {
-    display: none;
+    display: none !important;
   }
   .main-content {
     margin-left: 0;
@@ -1014,12 +1014,14 @@ body {
   }
   
   .categories-grid {
-    grid-template-columns: 1fr; /* 1 column on mobile devices */
-    gap: 12px;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile devices for tighter layout */
+    gap: 10px;
   }
   
   .categories-section, .spells-section {
     padding: 50px 25px;
+    margin-left: 0;
+    width: 100%;
   }
   .spellbook-footer-minimal {
     margin-left: 0;
@@ -1027,6 +1029,37 @@ body {
   }
   .footer-click-wrapper {
     padding: 22px 25px;
+  }
+  
+  /* Prevent horizontal screen overflow of names tooltip on mobile by positioning it on top */
+  .popout-box {
+    left: 50%;
+    top: auto;
+    bottom: 160%;
+    transform: translate(-50%, 10px) scale(0.9);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  
+  .popout-box::after {
+    right: auto;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--text-gold) transparent transparent transparent;
+  }
+  
+  .spellbook-footer-minimal:hover .popout-box {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0) scale(1);
+  }
+  
+  /* Reposition scroll-to-top button slightly closer to edge on mobile */
+  .scroll-to-top-btn {
+    bottom: 20px;
+    right: 20px;
   }
   
   .footer-blur-fade {

@@ -415,11 +415,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const sidebarNav = document.querySelector('.sidebar-nav');
   const musicControl = document.querySelector('.music-control-container');
   window.addEventListener('scroll', () => {
+    const isDesktop = window.innerWidth > 768;
+
     if (window.scrollY > window.innerHeight * 0.35) {
-      sidebarNav.classList.remove('hidden-state');
+      if (isDesktop && sidebarNav) sidebarNav.classList.remove('hidden-state');
       if (musicControl) musicControl.classList.add('scrolled');
     } else {
-      sidebarNav.classList.add('hidden-state');
+      if (isDesktop && sidebarNav) sidebarNav.classList.add('hidden-state');
       if (musicControl) musicControl.classList.remove('scrolled');
     }
 
